@@ -14,6 +14,12 @@ async function unavailable(request, env) {
       },
     });
   }
+  if (url.pathname === "/blockcatching/") {
+    return new Response(request.method === "HEAD" ? null : "Block Catching is offline. Try again when the host is running.", {
+      status: 503,
+      headers: { ...unavailableHeaders, "content-type": "text/plain; charset=utf-8" },
+    });
+  }
   return new Response(
     request.method === "HEAD" ? null : JSON.stringify({ status: "offline" }),
     {
@@ -23,11 +29,39 @@ async function unavailable(request, env) {
   );
 }
 
+async function proxyGame(request, env, origin) {
+  const upstream = new Request(origin, request);
+  upstream.headers.delete("host");
+  upstream.headers.delete("x-forwarded-host");
+  // Preserve Origin for backend validation; never replace it with the tunnel hostname.
+  try {
+    const response = await fetch(upstream, {
+      redirect: "manual",
+      cf: { cacheTtl: 0, cacheEverything: false },
+    });
+    if (response.status >= 500) return unavailable(request, env);
+    // Pass through upgrades, compressed streams, ranges and ETags without buffering.
+    return response;
+  } catch {
+    return unavailable(request, env);
+  }
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (["/assets/reel-preview.mp4", "/assets/reel-poster.jpg", "/assets/playground.webp"].includes(url.pathname)) {
       return new Response("This asset has been removed.", { status: 410, headers: { "cache-control": "no-store", "content-type": "text/plain; charset=utf-8" } });
+    }
+    if (url.pathname === "/blockcatching") {
+      url.pathname = "/blockcatching/";
+      return Response.redirect(url.toString(), 308);
+    }
+    if (url.pathname.startsWith("/blockcatching/")) {
+      const origin = new URL("https://blockcatching-origin.player2.sg");
+      origin.pathname = url.pathname;
+      origin.search = url.search;
+      return proxyGame(request, env, origin);
     }
     if (url.pathname === "/fuwa") {
       url.pathname = "/fuwa/";
@@ -55,20 +89,6 @@ export default {
       return unavailable(request, env);
     origin.pathname = url.pathname.slice("/fuwa".length);
     origin.search = url.search;
-    const upstream = new Request(origin, request);
-    upstream.headers.delete("host");
-    upstream.headers.delete("x-forwarded-host");
-    // Preserve Origin for backend validation; never replace it with the tunnel hostname.
-    try {
-      const response = await fetch(upstream, {
-        redirect: "manual",
-        cf: { cacheTtl: 0, cacheEverything: false },
-      });
-      if (response.status >= 500) return unavailable(request, env);
-      // Pass through upgrades, compressed streams, ranges and ETags without buffering.
-      return response;
-    } catch {
-      return unavailable(request, env);
-    }
+    return proxyGame(request, env, origin);
   },
 };
