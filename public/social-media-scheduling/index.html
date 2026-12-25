@@ -42,7 +42,7 @@
 (() => {
   const sources = {facebook:"Facebook",instagram:"Instagram",google:"Google",tiktok:"TikTok"};
   const mediums = {social:"social",organic:"organic",cpc:"paid",paid:"paid",paid_social:"paid social",referral:"referral"};
-  const campaigns = {social_media_scheduling:"social media scheduling",player2_scheduling:"Player2 scheduling",scheduling:"scheduling",launch:"launch"};
+  const campaigns = {scheduling_starter:"scheduling starter",social_media_scheduling:"social media scheduling",player2_scheduling:"Player2 scheduling",scheduling:"scheduling",launch:"launch"};
   const params = new URLSearchParams(location.search);
   const pick = (map, key) => {
     const value = (params.get(key) || "").trim().toLowerCase();
