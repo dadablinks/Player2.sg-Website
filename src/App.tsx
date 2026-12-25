@@ -294,6 +294,7 @@ export function App() {
         </a>
         <nav className="desktop-nav" aria-label="Main navigation">
           <a href="/#projects">Projects</a>
+          <a href="/social-media-scheduling/">Scheduling</a>
           <a href="/#approach">The approach</a>
           <a href={tiktok} target="_blank" rel="noreferrer">
             TikTok <ArrowUpRight size={13} />
@@ -324,6 +325,7 @@ export function App() {
           >
             {[
               ["Projects", "/#projects"],
+              ["Social media scheduling", "/social-media-scheduling/"],
               ["The approach", "/#approach"],
               ["About", "/#about"],
               ["TikTok", tiktok],
