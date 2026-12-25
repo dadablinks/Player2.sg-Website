@@ -21,7 +21,7 @@
 <header><nav class="wrap" aria-label="Main navigation"><a class="brand" href="/">Player<b>2</b>.sg</a><a href="#faq">FAQ</a></nav></header>
 <main class="wrap">
 <section class="hero" aria-labelledby="title">
-<div><p class="eyebrow">For Singapore businesses</p><h1 id="title">Social media scheduling service in Singapore</h1><p class="lede">Get each promotion out on time. Send your approved posters and captions in one batch. We schedule the posts across the channels you choose.</p><p class="muted">Facebook, Instagram and TikTok, subject to account and format support.</p><a class="btn" href="https://wa.me/6581168100?text=Hi%20Player2.sg%2C%20I'd%20like%20help%20scheduling%20social%20media%20posts.%20Business%3A%20__.%20Platforms%3A%20__.%20Posts%20per%20week%3A%20__.%20First%20promotion%20or%20launch%20date%3A%20__.">Ask about scheduling on WhatsApp</a></div>
+<div><p class="eyebrow">For Singapore businesses</p><h1 id="title">Social media scheduling service in Singapore</h1><p class="lede">Get each promotion out on time. Send your approved posters and captions in one batch. We schedule the posts across the channels you choose.</p><p class="muted">Facebook, Instagram and TikTok, subject to account and format support.</p><a class="btn" href="https://wa.me/6581168100?text=Hi%20Player2.sg%2C%20I'd%20like%20help%20scheduling%20social%20media%20posts.%20Business%3A%20__.%20Business%20page%20link%3A%20__.%20Platforms%3A%20__.%20Posts%20per%20week%3A%20__.%20First%20promotion%20or%20launch%20date%3A%20__.%20Source%3A%20website." data-scheduling-enquiry>Ask about scheduling on WhatsApp</a></div>
 <aside class="panel" aria-labelledby="calendar-title"><p class="eyebrow">Illustrative schedule</p><h2 id="calendar-title">A week of posts</h2><ul class="calendar"><li><b>MON</b><span>New drop → Instagram</span></li><li><b>WED</b><span>Restock reminder → Facebook</span></li><li><b>FRI</b><span>Weekend promo → TikTok</span></li></ul></aside>
 </section>
 <section class="section" aria-labelledby="workflow"><h2 id="workflow">How it works</h2><ol class="steps">
@@ -35,8 +35,26 @@
 <details><summary>Can I change a queued promotion?</summary><p>Message us before it goes live. We’ll confirm whether there’s time to update the queue.</p></details>
 <details><summary>How much does it cost?</summary><p>Request a private quote based on the platforms, posting frequency and dates.</p></details>
 </section>
-<section class="section"><h2>What’s your next promotion?</h2><p>Tell us which platforms you use and when the first post needs to go out. Ask for a free three-post sample plan. The preview doesn’t include designing or publishing posts.</p><a class="btn" href="https://wa.me/6581168100?text=Hi%20Player2.sg%2C%20I'd%20like%20help%20scheduling%20social%20media%20posts.%20Business%3A%20__.%20Platforms%3A%20__.%20Posts%20per%20week%3A%20__.%20First%20promotion%20or%20launch%20date%3A%20__.">WhatsApp Player2.sg</a></section>
+<section class="section"><h2>What’s your next promotion?</h2><p>Tell us your business page link, which platforms you use, and when the first post needs to go out. Ask for a free three-post sample plan. The preview doesn’t include designing or publishing posts.</p><a class="btn" href="https://wa.me/6581168100?text=Hi%20Player2.sg%2C%20I'd%20like%20help%20scheduling%20social%20media%20posts.%20Business%3A%20__.%20Business%20page%20link%3A%20__.%20Platforms%3A%20__.%20Posts%20per%20week%3A%20__.%20First%20promotion%20or%20launch%20date%3A%20__.%20Source%3A%20website." data-scheduling-enquiry>WhatsApp Player2.sg</a></section>
 </main>
 <footer><div class="wrap"><a class="brand" href="/">Player<b>2</b>.sg</a><a href="/privacy/">Privacy</a></div></footer>
+<script>
+(() => {
+  const sources = {facebook:"Facebook",instagram:"Instagram",google:"Google",tiktok:"TikTok"};
+  const mediums = {social:"social",organic:"organic",cpc:"paid",paid:"paid",paid_social:"paid social",referral:"referral"};
+  const campaigns = {social_media_scheduling:"social media scheduling",player2_scheduling:"Player2 scheduling",scheduling:"scheduling",launch:"launch"};
+  const params = new URLSearchParams(location.search);
+  const pick = (map, key) => {
+    const value = (params.get(key) || "").trim().toLowerCase();
+    return Object.hasOwn(map, value) ? map[value] : "";
+  };
+  const source = pick(sources,"utm_source");
+  if (!source) return;
+  const labels = [source, pick(mediums,"utm_medium"), pick(campaigns,"utm_campaign")].filter(Boolean);
+  const prefix = "Hi Player2.sg, I'd like help scheduling social media posts. Business: __. Business page link: __. Platforms: __. Posts per week: __. First promotion or launch date: __.";
+  const href = "https://wa.me/6581168100?text=" + encodeURIComponent(prefix + " Source: " + labels.join(" / ") + ".");
+  document.querySelectorAll("[data-scheduling-enquiry]").forEach(a => {a.href=href;});
+})();
+</script>
 </body>
 </html>
